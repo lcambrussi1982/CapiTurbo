@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capy Turbo - jogo de plataforma</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar" aria-label="Informações do jogo">
+      <div>
+        <strong>Capy Turbo</strong>
+        <span>plataforma rápida original</span>
+      </div>
+      <div class="hint">A/D ou ←/→ mover · Espaço pular · Shift/Z turbo · P pausar</div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Tela do jogo Capy Turbo"></canvas>
+
+      <div id="menu" class="menu-card">
+        <h1>Capy Turbo</h1>
+        <p>
+          Corra com uma capivara turbo por vales neon, pegue brilhos, use molas,
+          atravesse rampas de impulso e chegue ao portal final.
+        </p>
+        <button id="startBtn">Começar jogo</button>
+        <small>Jogo 100% original feito em HTML, CSS e JavaScript. Não usa artes ou personagens de terceiros.</small>
+      </div>
+
+      <div id="hud" class="hud" hidden>
+        <span id="hudLevel">Fase 1</span>
+        <span id="hudScore">Pontos: 0</span>
+        <span id="hudGems">Brilhos: 0/0</span>
+        <span id="hudLives">Vidas: 3</span>
+        <span id="hudTime">Tempo: 0.0s</span>
+      </div>
+
+      <div id="message" class="message" hidden></div>
+    </section>
+
+    <section class="mobile-controls" aria-label="Controles de toque">
+      <button data-key="left" aria-label="Mover para esquerda">◀</button>
+      <button data-key="right" aria-label="Mover para direita">▶</button>
+      <button data-key="jump" aria-label="Pular">Pular</button>
+      <button data-key="dash" aria-label="Turbo">Turbo</button>
+      <button data-key="pause" aria-label="Pausar">P</button>
+    </section>
+  </main>
+
+  <script src="src/game.js" defer></script>
+</body>
+</html>

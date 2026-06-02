@@ -1,0 +1,233 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0d1c;
+  --panel: rgba(13, 18, 38, 0.82);
+  --panel-strong: rgba(18, 25, 52, 0.94);
+  --text: #eef4ff;
+  --muted: #a9b7d6;
+  --accent: #72f7d0;
+  --accent-2: #ffcc66;
+  --danger: #ff6f91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at 25% 10%, rgba(75, 84, 201, 0.35), transparent 32rem),
+    radial-gradient(circle at 85% 20%, rgba(28, 211, 184, 0.24), transparent 27rem),
+    linear-gradient(180deg, #090b17 0%, #101831 55%, #060815 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-x: hidden;
+}
+
+.shell {
+  width: min(1080px, 100%);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--panel);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(14px);
+}
+
+.topbar strong {
+  display: block;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.topbar span,
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.stage-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #050718;
+  border-radius: 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+
+.menu-card {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100% - 36px));
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  background: var(--panel-strong);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  backdrop-filter: blur(16px);
+}
+
+.menu-card h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2.15rem, 7vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.menu-card p {
+  margin: 0 auto 18px;
+  max-width: 45ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.menu-card button {
+  appearance: none;
+  margin-bottom: 14px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), #8da2ff);
+  color: #061222;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(114, 247, 208, 0.22);
+}
+
+.menu-card button:hover,
+.mobile-controls button:hover {
+  transform: translateY(-1px);
+}
+
+.menu-card small {
+  display: block;
+  color: #8e9bb9;
+  line-height: 1.4;
+}
+
+.hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud span,
+.message {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  background: rgba(4, 8, 18, 0.62);
+  color: #f7fbff;
+  font-weight: 800;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.message {
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  text-align: center;
+  max-width: min(620px, calc(100% - 32px));
+  line-height: 1.45;
+}
+
+.mobile-controls {
+  display: none;
+  grid-template-columns: 1fr 1fr 1.4fr 1.4fr 0.75fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.mobile-controls button {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+  touch-action: none;
+}
+
+.mobile-controls button:nth-child(4) {
+  color: #07111f;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+
+@media (max-width: 840px) {
+  body {
+    padding: 10px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hint {
+    font-size: 0.82rem;
+  }
+
+  .stage-wrap {
+    border-radius: 16px;
+  }
+
+  .hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+
+  .hud span {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+
+  .mobile-controls {
+    display: grid;
+  }
+
+  .menu-card {
+    padding: 20px;
+  }
+}
